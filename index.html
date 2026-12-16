@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сила Мещовская — фестиваль в Мещовске</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#1A431A;
+    --gold:#BD8B46;
+    --cream:#F7F0E8;
+    --coal:#23261F;
+    --white:#ffffff;
+    --pattern-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F7F0E8' stroke-width='4'%3E%3Cpath d='M60 8 L112 60 L60 112 L8 60 Z'/%3E%3Cpath d='M60 30 L90 60 L60 90 L30 60 Z'/%3E%3Cpath d='M0 0 L24 24 M120 0 L96 24 M0 120 L24 96 M120 120 L96 96'/%3E%3C/g%3E%3Cg fill='%23BD8B46'%3E%3Crect x='55' y='55' width='10' height='10' transform='rotate(45 60 60)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'PT Sans',Arial,sans-serif;background:var(--cream);color:var(--coal);line-height:1.45;font-size:16px;overflow-x:hidden;}
+  h1,h2,h3,h4{font-family:'Montserrat',Arial,sans-serif;}
+
+  /* ХЕДЕР */
+  header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(26,67,26,.96);backdrop-filter:blur(6px);transition:box-shadow .3s;}
+  header.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.25);}
+  .header-inner{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .logo{display:flex;align-items:center;gap:10px;color:var(--gold);text-decoration:none;font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;letter-spacing:.5px;text-transform:uppercase;line-height:1.1;}
+  .logo-img{height:64px;width:auto;max-width:220px;object-fit:contain;display:block;}
+  nav{display:flex;gap:22px;flex-wrap:wrap;}
+  nav a{color:var(--cream);text-decoration:none;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;position:relative;padding:4px 0;transition:color .25s;}
+  nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width .3s;}
+  nav a:hover{color:var(--gold);}
+  nav a:hover::after{width:100%;}
+  .burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .burger span{display:block;width:26px;height:2px;background:var(--cream);transition:.3s;}
+
+  /* ГЛАВНЫЙ ЭКРАН */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;color:var(--cream);overflow:hidden;
+    background:linear-gradient(100deg,rgba(26,67,26,.92) 0%,rgba(26,67,26,.72) 45%,rgba(26,67,26,.35) 100%),url('images/hero.jpg') center/cover no-repeat;}
+  .hero::after{content:'';position:absolute;inset:0;background-image:var(--pattern-url);background-size:140px;opacity:.06;pointer-events:none;}
+  .hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 24px 80px;width:100%;}
+  .hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:22px;}
+  .hero-kicker::before{content:'';width:44px;height:2px;background:var(--gold);}
+  .hero h1{font-size:clamp(44px,8vw,108px);font-weight:800;line-height:.95;letter-spacing:-2px;text-transform:uppercase;max-width:900px;}
+  .hero h1 span{color:var(--gold);}
+  .hero-sub{margin-top:24px;max-width:560px;font-size:clamp(16px,2vw,20px);color:rgba(247,240,232,.9);}
+  .hero-meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 28px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:14px;letter-spacing:.6px;text-transform:uppercase;}
+  .hero-meta span{display:flex;align-items:center;gap:8px;}
+  .hero-meta svg{width:18px;height:18px;color:var(--gold);}
+  .hero-actions{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:15px 30px;border-radius:2px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all .25s;cursor:pointer;border:2px solid transparent;}
+  .btn-gold{background:var(--gold);color:var(--coal);}
+  .btn-gold:hover{background:#d3a25c;transform:translateY(-2px);}
+  .btn-outline{border-color:rgba(247,240,232,.6);color:var(--cream);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .hero-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(247,240,232,.65);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-family:'Montserrat',sans-serif;}
+  .hero-scroll::after{content:'';width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.7);}50%{opacity:1;transform:scaleY(1);}}
+
+  /* ОРНАМЕНТ */
+  .ornament-strip{height:46px;background-color:var(--green);background-image:var(--pattern-url);background-size:120px;opacity:.95;position:relative;}
+  .ornament-strip::before,.ornament-strip::after{content:'';position:absolute;top:50%;transform:translateY(-50%);width:14px;height:14px;background:var(--gold);border-radius:1px;}
+  .ornament-strip::before{left:24px;}
+  .ornament-strip::after{right:24px;}
+
+  /* СЕКЦИИ */
+  section{padding:96px 24px;}
+  .wrap{max-width:1200px;margin:0 auto;}
+  .section-head{margin-bottom:56px;}
+  .section-kicker{display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .section-kicker::before{content:'';width:30px;height:2px;background:var(--gold);}
+  .section-head h2{font-size:clamp(30px,4.5vw,52px);font-weight:800;letter-spacing:-1px;line-height:1.05;text-transform:uppercase;color:var(--green);max-width:760px;}
+  .section-head p{margin-top:18px;max-width:620px;font-size:17px;color:#3d4238;}
+
+  /* О ГОРОДЕ */
+  .about{background:var(--cream);}
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;}
+  .about-text p{font-size:17px;color:#3d4238;margin-bottom:18px;}
+  .about-text p strong{color:var(--green);}
+  .forces{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px;}
+  .force{background:var(--white);border:1px solid rgba(26,67,26,.12);padding:22px 18px;border-radius:2px;border-top:3px solid var(--gold);transition:transform .25s,box-shadow .25s;}
+  .force:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(26,67,26,.1);}
+  .force-num{font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;color:var(--gold);letter-spacing:1px;}
+  .force h4{font-size:17px;font-weight:700;color:var(--green);margin:6px 0 8px;text-transform:uppercase;letter-spacing:.3px;}
+  .force p{font-size:13.5px;color:#555a4f;line-height:1.4;margin:0;}
+  .about-photo{position:relative;border-radius:2px;overflow:hidden;box-shadow:0 24px 60px rgba(26,67,26,.2);}
+  .about-photo img{width:100%;height:520px;object-fit:cover;display:block;}
+  .about-photo::before{content:'';position:absolute;inset:14px;border:2px solid rgba(247,240,232,.55);z-index:2;pointer-events:none;}
+  .about-photo-caption{position:absolute;left:28px;bottom:28px;z-index:3;color:var(--cream);font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+
+  /* ПРОГРАММА */
+  .program{background:var(--white);}
+  .days-tabs{display:flex;gap:10px;margin-bottom:36px;flex-wrap:wrap;}
+  .day-tab{padding:14px 26px;border:2px solid rgba(26,67,26,.15);background:transparent;color:var(--green);font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .25s;}
+  .day-tab:hover{border-color:var(--gold);}
+  .day-tab.active{background:var(--green);color:var(--cream);border-color:var(--green);}
+  .day-tab small{display:block;font-weight:500;font-size:11px;opacity:.75;margin-top:2px;letter-spacing:.4px;}
+  .day-panel{display:none;animation:fadeIn .35s ease;}
+  .day-panel.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .timeline{border-left:2px solid rgba(189,139,70,.35);margin-left:8px;}
+  .timeline-item{position:relative;padding:0 0 34px 34px;}
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{content:'';position:absolute;left:-7px;top:4px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg);border:2px solid var(--white);box-shadow:0 0 0 2px var(--gold);}
+  .timeline-time{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:var(--gold);letter-spacing:.5px;}
+  .timeline-block{font-family:'Montserrat',sans-serif;font-weight:700;font-size:18px;color:var(--green);margin:4px 0 8px;text-transform:uppercase;letter-spacing:.3px;}
+  .timeline-desc{font-size:15px;color:#4a4f44;max-width:760px;}
+
+  /* МЕРЧ */
+  .merch{background:var(--cream);}
+  .merch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .merch-card{background:var(--white);border-radius:2px;overflow:hidden;box-shadow:0 6px 20px rgba(26,67,26,.06);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;}
+  .merch-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(26,67,26,.14);}
+  .merch-img{aspect-ratio:1/1;background:#efe9e0;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .merch-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .merch-body{padding:18px 18px 22px;}
+  .merch-body h4{font-size:15px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;}
+  .merch-body p{font-size:13.5px;color:#5a5f54;}
+
+  /* ПОДВАЛ */
+  footer{background:var(--coal);color:rgba(247,240,232,.75);padding:56px 24px 32px;}
+  .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;}
+  .footer-brand{font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+  .footer-inner p{font-size:14px;line-height:1.55;}
+  .footer-inner h5{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .footer-inner a{display:block;color:rgba(247,240,232,.75);text-decoration:none;font-size:14px;margin-bottom:8px;transition:color .2s;}
+  .footer-inner a:hover{color:var(--gold);}
+  .footer-bottom{max-width:1200px;margin:40px auto 0;padding-top:22px;border-top:1px solid rgba(247,240,232,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:rgba(247,240,232,.5);}
+
+  /* АДАПТИВ */
+  @media(max-width:1024px){
+    .about-grid{grid-template-columns:1fr;gap:36px;}
+    .about-photo img{height:420px;}
+    .merch-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-inner{grid-template-columns:1fr;}
+  }
+  @media(max-width:760px){
+    nav{position:fixed;top:76px;left:0;right:0;background:var(--green);flex-direction:column;gap:0;padding:0 24px;max-height:0;overflow:hidden;transition:max-height .35s ease;box-shadow:0 12px 30px rgba(0,0,0,.25);}
+    nav.open{max-height:340px;padding:12px 24px 20px;}
+    nav a{padding:12px 0;border-bottom:1px solid rgba(247,240,232,.1);}
+    .burger{display:flex;}
+    .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .burger.open span:nth-child(2){opacity:0;}
+    .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    section{padding:64px 20px;}
+    .forces{grid-template-columns:1fr;}
+    .merch-grid{grid-template-columns:1fr 1fr;gap:14px;}
+    .hero-content{padding:130px 20px 90px;}
+    .day-tab{flex:1;text-align:center;padding:12px 10px;}
+    .logo-img{height:46px;max-width:160px;}
+  }
+  @media(max-width:420px){.merch-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ХЕДЕР -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#hero" class="logo">
+      <img src="images/logo.png" alt="Сила Мещовская" class="logo-img">
+    </a>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <nav id="nav">
+      <a href="#about">О городе</a>
+      <a href="#program">Программа</a>
+      <a href="#merch">Мерч</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-kicker">18–19 июля 2027 · Мещовск · Калужская область</div>
+    <h1>Город трёх <span>сил</span></h1>
+    <p class="hero-sub">Фестиваль «Мещовская сила»: земля вятичей, дух Свято-Георгиевского монастыря и государственная история трёх цариц — в одном маршруте.</p>
+    <div class="hero-meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Мещовск, Калужская область</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2 дня · 4 площадки</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:00–22:30</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#program" class="btn btn-gold">Смотреть программу</a>
+      <a href="#about" class="btn btn-outline">О фестивале</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Листайте вниз</div>
+</section>
+
+<div class="ornament-strip"></div>
+
+<!-- О ГОРОДЕ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">Контекст</div>
+      <h2>Маленький город,<br>три больших сюжета</h2>
+      <p>Мещовск — один из малых исторических городов Калужской области. Его масштаб и есть главный ресурс: центр проходится пешком, а история читается в каждом квартале.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Фестиваль не придумывает новую легенду, а <strong>собирает существующую</strong>: землю вятичей, дух Свято-Георгиевского монастыря и государственную историю трёх цариц.</p>
+        <p>«Большие люди малых городов» — тема лектория, которая связывает историю и сегодняшний день. Провинция здесь не фон, а <strong>действующее лицо</strong> большой истории.</p>
+        <div class="forces">
+          <div class="force"><div class="force-num">01</div><h4>Сила земли</h4><p>Городище вятичей, ремёсла и гастрономия: керамика, кузница, ткачество, фермерский ряд.</p></div>
+          <div class="force"><div class="force-num">02</div><h4>Сила духа</h4><p>Свято-Георгиевский монастырь, колокольный звон и память места. Тишина, к которой возвращаются.</p></div>
+          <div class="force"><div class="force-num">03</div><h4>Сила государства</h4><p>Три царицы и петровская эпоха. История, в которой провинция формировала государство.</p></div>
+        </div>
+      </div>
+      <div class="about-photo">
+        <img src="images/about.jpg" alt="Колокольня Благовещенской церкви, Мещовск">
+        <div class="about-photo-caption">Колокольня Благовещенской церкви · Мещовск</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРОГРАММА -->
+<section class="program" id="program">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">Программа</div>
+      <h2>Два дня,<br>три силы</h2>
+      <p>Суббота собирает государство и землю, воскресенье — дух и возвращение к истокам. Маршрут проходит через городище, исторический центр, главную площадь и монастырь.</p>
+    </div>
+    <div class="days-tabs">
+      <button class="day-tab active" data-day="1">День 1 · Суббота<small>Сила государства и земли</small></button>
+      <button class="day-tab" data-day="2">День 2 · Воскресенье<small>Сила духа и истоки</small></button>
+    </div>
+
+    <div class="day-panel active" id="day-1">
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-time">11:00–13:00</div><div class="timeline-block">Заезд и старт</div><div class="timeline-desc">Заселение палаточного лагеря, выдача «Паспорта трёх сил», чай с мещовскими пирогами.</div></div>
+        <div class="timeline-item"><div class="timeline-time">13:00–15:30</div><div class="timeline-block">Сила государства</div><div class="timeline-desc">Квест-променад «Три царицы — три судьбы» по историческому центру с актёрами в образах XVII века.</div></div>
+        <div class="timeline-item"><div class="timeline-time">14:00–18:00</div><div class="timeline-block">Сила земли</div><div class="timeline-desc">«Городище вятичей и дары земли»: ремесленный посад, гастроряд «Щедрый край», богатырские игры.</div></div>
+        <div class="timeline-item"><div class="timeline-time">16:00–18:00</div><div class="timeline-block">Сила государства</div><div class="timeline-desc">Открытый лекторий «Большие люди малых городов»: как провинция формировала историю страны.</div></div>
+        <div class="timeline-item"><div class="timeline-time">18:30–22:30</div><div class="timeline-block">Объединение сил</div><div class="timeline-desc">Концерт на главной сцене: аутентичный фолк и гусли, этно-рок, мощный хедлайнер.</div></div>
+        <div class="timeline-item"><div class="timeline-time">22:30–00:30</div><div class="timeline-block">Сила земли и духа</div><div class="timeline-desc">Ночь на городище: обрядовый костёр, акустические песни у огня, световая инсталляция и звёзды.</div></div>
+      </div>
+    </div>
+
+    <div class="day-panel" id="day-2">
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-time">09:30–11:00</div><div class="timeline-block">Сила земли</div><div class="timeline-desc">Утренняя разминка на траве, прогулка вдоль Туреи, фермерский завтрак.</div></div>
+        <div class="timeline-item"><div class="timeline-time">10:30–13:00</div><div class="timeline-block">Сила духа</div><div class="timeline-desc">Паломнический маршрут в Свято-Георгиевский монастырь: история обители и звонарное искусство.</div></div>
+        <div class="timeline-item"><div class="timeline-time">13:00–15:00</div><div class="timeline-block">Сила духа</div><div class="timeline-desc">Фестиваль колокольного звона и духовной музыки: звонари, хоровые коллективы, поэзия о памяти места.</div></div>
+        <div class="timeline-item"><div class="timeline-time">14:00–16:00</div><div class="timeline-block">Все три силы</div><div class="timeline-desc">Арт-объект «Три корня — одно древо»: гости вместе с мастерами доплетают инсталляцию лентами с пожеланиями.</div></div>
+        <div class="timeline-item"><div class="timeline-time">16:00–17:30</div><div class="timeline-block">Финал</div><div class="timeline-desc">Обмен «Паспортов трёх сил» на глиняные медальоны, награждение победителей игр и общее фото.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- МЕРЧ -->
+<section class="merch" id="merch">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">Мерч</div>
+      <h2>Айдентика в руках гостя</h2>
+      <p>Линейка расширяется до «Паспорта трёх сил», медальонов за прохождение маршрута и формы волонтёров.</p>
+    </div>
+    <div class="merch-grid">
+      <div class="merch-card"><div class="merch-img"><img src="images/merch-bag.jpg" alt="Шоппер"></div><div class="merch-body"><h4>Шоппер</h4><p>Крафт, паттерн по низу</p></div></div>
+      <div class="merch-card"><div class="merch-img"><img src="images/merch-cups.jpg" alt="Стаканы"></div><div class="merch-body"><h4>Стаканы</h4><p>Два варианта: крем и зелёный</p></div></div>
+      <div class="merch-card"><div class="merch-img"><img src="images/merch-cap.jpg" alt="Кепка"></div><div class="merch-body"><h4>Кепка</h4><p>Вышивка, светлый хлопок</p></div></div>
+      <div class="merch-card"><div class="merch-img"><img src="images/merch-envelope.jpg" alt="Конверт"></div><div class="merch-body"><h4>Конверт</h4><p>Паттерн и знак в один цвет</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament-strip"></div>
+
+<!-- ПОДВАЛ -->
+<footer id="contacts">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Сила Мещовская</div>
+      <p>Фестиваль «Мещовская сила»: город трёх сил. 18–19 июля 2027, Мещовск, Калужская область.</p>
+      <p style="margin-top:12px;">Организаторы: администрация города Мещовска и партнёры фестиваля.</p>
+    </div>
+    <div>
+      <h5>Связаться</h5>
+      <a href="https://vk.com/ваша_группа" target="_blank" rel="noopener">Группа ВКонтакте</a>
+      <a href="https://t.me/ваш_канал" target="_blank" rel="noopener">Telegram-канал</a>
+      <a href="mailto:info@meshovsk-sila.ru">info@meshovsk-sila.ru</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2027 Фестиваль «Мещовская сила»</span>
+    <span>Мещовск · Калужская область</span>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    nav.classList.toggle('open');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    nav.classList.remove('open');
+  }));
+
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const tabs = document.querySelectorAll('.day-tab');
+  const panels = document.querySelectorAll('.day-panel');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('day-' + tab.dataset.day).classList.add('active');
+  }));
+</script>
+</body>
+</html>
